@@ -1,0 +1,18 @@
+{
+ "schema_version":1,"upstream_commit":"c202969127ff71f1c35dae0bfb9f304c1e101fab",
+ "duplicate_policy":{"precedence":["open_issue_semantic_match","closed_anchor_match","wontfix_default"],"allow_arbitrary_closed_issue_as_duplicate":false,"keep_type_label_on_negative":false,"confidence_clears_needs_info_gte":0.75,"max_need_more_info_items":2,"max_summary_chars":120,"strip_question_marks_fields":["summary","better_title"]},
+ "labels":{
+  "types":{"bug":"BUG","enhancement":"Enhancement","documentation":"Documentation","question":"Question"},
+  "priorities":{"critical":"🟪Critical","high":"🟥High","medium":"🟨Medium","low":"🟩Low"},
+  "dispositions":{"duplicate":"Duplicate","wontfix":"WontFix","invalid":"Invalid"},
+  "needs_info":"Needs-Info","control_only_non_emittable":["AI-Rerun","Confirm","NEW","AI-Investigate"]
+ },
+ "title_prefixes":{"duplicate":"[Duplicate]","wontfix":"[WontFix]","invalid":"[Invalid]","bug":"[BUG]","enhancement":"[Feature]","question":"[Question]","documentation":"[Doc]"},
+ "anchors":[
+  {"id":90,"category":"batch_auto_update","disposition":"Duplicate","cluster_closed_ids":[93,126,128,139,162],"keywords":["一键更新","批量更新","全部更新","自动更新所有","更新队列","自动下载模块","无人值守更新"]},
+  {"id":265,"category":"public_api_service","disposition":"Duplicate","keywords":["API封装","提供API","HTTP接口","SDK接口"]},
+  {"id":243,"category":"vip_login_download","disposition":"Duplicate","keywords":["VIP全本","VIP章节","会员章节","登录下载"],"crash_log_overrides_to_bug":false},
+  {"id":242,"category":"network_proxy_iid_block","disposition":"none","fallback_type":"Question","fallback_needs_info":true,"keywords":["AdGuard","VPN","snssdk 被拦截","IID 获取失败"]},
+  {"id":233,"category":"txt_blank_line_toggle","disposition":"Duplicate","keywords":["txt 空行","段落空行","去空行开关"]}
+ ]
+}

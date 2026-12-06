@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='11' fill='%23d94b34'/><path d='M9 6q7 0 7 4 0-4 7-4' stroke='%233d8b5a' stroke-width='3' fill='none'/></svg>">
+<title>Tomato Web Lite</title>
+<style>
+:root{--b:#f8f6f2;--s:#fff;--2:#f1ede6;--d:#e5dfd5;--t:#1c1917;--m:#6b645c;--a:#d94b34;--o:#1f8a4c;--w:#b45309;color-scheme:light dark}
+[data-theme=dark]{--b:#121316;--s:#1b1d22;--2:#24272f;--d:#303440;--t:#f2f1ee;--m:#9a9da8;--a:#ef634b;--o:#34c77b;--w:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--b);color:var(--t);accent-color:var(--a);font:14px/1.5 system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+main{max-width:680px;margin:auto;padding:16px 14px 32px}
+.r,.g{display:flex;align-items:center;gap:6px}
+.r{justify-content:space-between}
+.g{flex-wrap:wrap}
+header{margin:0 0 12px}
+header,.o,.a,.h.on,.t{font-weight:600}
+.tag,.h,#mg{border-radius:99px}
+.tag{font-size:11px;padding:1px 7px;background:var(--2);color:var(--m);border:1px solid var(--d)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--o);margin-right:3px}
+.demo{background:var(--w)}
+.c,article,.e,dialog,button,a.o{background:var(--s);border:1px solid var(--d);border-radius:11px}
+.c{padding:14px;box-shadow:0 4px 14px #0001}
+h1,h2,h3{margin:0;font-size:15px}
+h1{font-size:19px}
+h2{font-size:13px;color:var(--m)}
+h3{margin:0 0 8px}
+small,footer,label{color:var(--m);font-size:12px}
+.box{display:flex;gap:4px;margin:8px 0;background:var(--b);border:1.5px solid var(--d);border-radius:9px;padding:2px 4px 2px 9px}
+.box:focus-within{border-color:var(--a);box-shadow:0 0 0 3px #d94b341f}
+.box input{flex:1;min-width:0;background:none;padding:5px 0;outline:none}
+button,a.o{border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;text-decoration:none}
+button:hover{border-color:var(--a)}
+.s,.o,.a,.box input{border:0}
+.s{background:var(--2);color:var(--m)}
+.o{background:#1f8a4c20;color:var(--o)}
+.a{background:var(--a);color:#fff}
+.p{width:100%;margin-top:8px;padding:8px;font-size:14px}
+.h{color:var(--m)}
+.h.on{background:#d94b341c;border-color:var(--a);color:var(--a)}
+.sh{margin:14px 2px 5px}
+.ls{display:grid;gap:6px}
+article{padding:9px 11px}
+.m{min-width:0;flex:1}
+.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+progress{width:100%;height:6px;margin-top:5px;display:block}
+.done{accent-color:var(--o)}
+.e{border-style:dashed;padding:12px;color:var(--m)}
+dialog{width:100%;max-width:420px;margin:auto auto 0;padding:14px}
+dialog::backdrop{background:#0007}
+@media(min-width:640px){dialog{margin:auto}}
+label{display:block;margin:0 0 7px}
+select,#pw{width:100%;background:var(--b);border:1px solid var(--d);border-radius:7px;padding:6px}
+label.r{display:flex;color:var(--t);padding:5px 0;border-bottom:1px solid var(--d)}
+#mg{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--t);color:var(--b);padding:5px 13px;font-size:13px}
+#mg.on{display:block}
+.e,footer{text-align:center}
+footer{margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<header class=r>
+ <div class=g><i class=dot style=background:var(--a)></i>Tomato Web Lite<span class=tag><i id=dt class=dot></i><span id=st>连接中</span></span></div>
+ <div class=g><button data-a=th aria-label="切换主题">☀/☾</button><button data-a=cf>⚙ 设置</button></div>
+</header>
+<section class=c>
+ <h1>搜书或粘贴链接</h1>
+ <small>自动识别书名、ID 或链接，一键打包</small>
+ <form id=fm>
+  <div class=box><input id=q placeholder="书名/链接/ID" autofocus><button type=button class=s data-a=ps>粘贴</button><button type=button class=s id=x data-a=cl hidden>清空</button></div>
+  <div class="r g">
+   <div class=g><button type=button class="h on" data-p=epub>EPUB</button><button type=button class="h" data-p=txt>TXT</button><button type=button class=h data-p=audio>有声书 MP3</button></div>
+   <small id=h>等待输入</small>
+  </div>
+  <button class="a p" id=g>搜索书籍</button>
+ </form>
+</section>
+<section id=sw hidden><div class="r sh"><h2 id=sh></h2><button class=s data-a=hs>收起</button></div><div class=ls id=sl></div></section>
+<div class="r sh"><h2>任务</h2><button class=s data-a=jb>刷新</button></div><div class=ls id=jl></div>
+<div class="r sh"><h2>书库</h2><div class=g><button class=s data-a=up>检查更新</button><button class=s data-a=lb>刷新目录</button></div></div><div class=ls id=ll></div>
+<footer>零依赖单页 · 无首屏更新风暴 · 隐藏页自动降频</footer>
+</main>
+<dialog id=cd>
+ <h3 class=r>设置<button class=s data-a=nc>关闭</button></h3>
+ <label>默认格式（禁 403 PDF）<select id=ff><option value="epub">EPUB<option value="txt">TXT</select></label>
+ <label class=r>生成有声书<input id=fa type=checkbox></label>
+ <label>音频格式<select id=fv><option value="mp3">MP3<option value="wav">WAV</select></label>
+ <label class=r>按章分文件<input id=fb type=checkbox></label>
+ <small id=be>检测中…</small>
+ <button class="a p" data-a=sv>保存</button>
+</dialog>
+<dialog id=ad>
+ <h3 class=r>访问密码<button class=s data-a=na>取消</button></h3>
+ <form id=fx><label>TOMATO_WEB_PASSWORD<input id=pw type=password required></label><button class="a p">解锁</button></form>
+</dialog>
+<div id=mg role=status></div>
+<script>
+(()=>{
+const E=encodeURIComponent;
+const normBase=r=>{const s=String(r??"").trim();return!s||s.startsWith("{{")?"":s.replace(/\/+$/,"");};
+const BASE=normBase("{{WEB_BASE_PATH}}");
+const apiUrl=(p,b=BASE)=>`${b}${p[0]==="/"?p:"/"+p}`;
+const encodePath=r=>String(r??"").split("/").filter(Boolean).map(E).join("/");
+const parseBookId=r=>{const t=String(r??"").trim();return/^\d{6,20}$/.test(t)?t:t.match(/(?:book_id=|\/page\/|\/reader\/|\/info\/)(\d{6,20})/i)?.[1]??null;};
+globalThis.__TWL__={BASE,normBase,apiUrl,encodePath,parseBookId};
+if(typeof document==="undefined")return;
+
+const D=document,R=D.documentElement.dataset,$=i=>D.getElementById(i),on=(e,v,f)=>e.addEventListener(v,f);
+const T=(i,v)=>$(i).textContent=v,[q,cd,ad,pw,mg,sw]="q,cd,ad,pw,mg,sw".split(",").map($);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const mk=(f,a,af,bk)=>({novel_format:f,enable_audiobook:!!a,audiobook_format:af,bulk_files:!!bk,ask_format_after_download:false});
+const pre=p=>mk(p==="txt"?"txt":"epub",p==="audio",p==="audio"?"mp3":S.c.audiobook_format,S.c.bulk_files);
+const DEMO=[["1000001001","红楼梦","曹雪芹·120回"],["1000001002","西游记","吴承恩·100回"],["1000001003","呐喊","鲁迅·14篇"],["1000001004","山海经","先秦佚名·18卷"]];
+const S={dm:0,p:"epub",t:0,a:0,j:[],l:[],c:mk("epub",0,"mp3",0)};
+
+const say=m=>{T("mg",m);mg.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>mg.classList.remove("on"),2200);};
+const th=t=>{R.theme=t;try{localStorage.twl_theme=t;}catch{}};
+const endA=(ok,m="取消")=>{if(!S.a)return;const a=S.a;S.a=0;ad.open&&ad.close();ok?a.r(1):a.j(Error(m));};
+async function api(p,b,r=1){
+ const o={credentials:"same-origin"};
+ if(b!==undefined)o.method="POST",b&&(o.headers={"Content-Type":"application/json"},o.body=JSON.stringify(b));
+ const x=await fetch(apiUrl(p),o);
+ if(x.status===401&&r){if(!S.a){pw.value="";ad.showModal();pw.focus();let a,k;S.a={p:new Promise((u,v)=>{a=u;k=v;}),r:a,j:k};}await S.a.p;return api(p,b,0);}
+ if(!x.ok)throw Error(`HTTP ${x.status}`);
+ return(x.headers.get("content-type")||"").includes("json")?x.json():x.text();
+}
+const sc=async c=>{Object.assign(S.c,c);S.dm||await api("/api/config",c);};
+const row=(t,s,a,ex="")=>`<article><div class=r><div class=m><div class=t>${t}</div><small>${esc(s)}</small></div>${a}</div>${ex}</article>`;
+const dl=(p,n,l,z)=>S.dm?`<button class=o data-d="${esc(n)}">${l}</button>`:`<a class=o href="${esc(apiUrl((z?"/download-zip/":"/download/")+encodePath(p)))}">${l}</a>`;
+const ls=(id,xs,fn,e)=>{$(id).innerHTML=xs.length?xs.map(fn).join(""):`<div class=e>${e}</div>`;};
+const sync=()=>{
+ D.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===S.p));
+ const v=q.value.trim(),id=parseBookId(v);
+ $("x").hidden=!v;
+ T("h",!v?"等待输入":id?`ID:${id}`:"搜索");
+ T("g",id?`下载 (${S.p==="audio"?"MP3":S.p.toUpperCase()})`:"搜索书籍");
+};
+const syncP=()=>{S.p=S.c.enable_audiobook?"audio":S.c.novel_format==="txt"?"txt":"epub";sync();};
+const drawJ=()=>ls("jl",S.j,j=>{
+ const ok=j.st==="done",n=Math.max(0,Math.min(100,+j.n||0));
+ const a=ok?dl(j.f,j.f,"下载"):j.st==="run"?`<button class=s data-c="${esc(j.id)}">取消</button>`:"";
+ return row(esc(j.t),j.d,a,`<progress class="${ok?"done":""}" value=${n} max=100></progress>`);
+},"暂无任务");
+const drawL=()=>ls("ll",S.l,r=>row((r.z?"📁 ":"📘 ")+esc(r.n),r.s||(r.z?"目录":"电子书"),dl(r.p,r.n,r.z?"ZIP":"下载",r.z)),"书库为空");
+const poll=()=>{clearTimeout(S.t);if(!S.dm&&D.visibilityState!=="hidden")S.t=setTimeout(()=>loadJ().then(poll),S.j.some(j=>j.st==="run")?1500:15000);};
+const loadJ=async()=>{
+ if(S.dm)return drawJ();
+ try{
+  const d=await api("/api/jobs");
+  S.j=(d.items||d.jobs||d||[]).map(j=>{
+   const s=j.state||j.status||"run",ok=s==="done"||s==="completed",p=j.progress,n=p?.total?Math.round(p.current/p.total*100):ok?100:0;
+   return{id:j.id,t:j.book_name||j.title||j.book_id,st:ok?"done":/fail|cancel/.test(s)?s:"run",n,d:ok?"已完成":`${j.stage||s} ${n}%`,f:j.output_rel_path||`${j.book_name||j.book_id}.${S.c.novel_format}`};
+  });drawJ();
+ }catch{}
+};
+const loadL=async(s=false)=>{
+ if(S.dm)return drawL();
+ try{const d=await api(`/api/library?start=${s}`);S.l=(d.items||d.rows||[]).map(r=>({n:r.name,p:r.path||r.name,z:!!r.is_dir,s:r.size_text||""}));drawL();}catch{}
+};
+async function queue(id,t){
+ await sc(pre(S.p));
+ if(S.dm){
+  const ex={txt:"txt",audio:"zip"}[S.p]||"epub",f=`${t}.${ex}`,j={id:Date.now(),t,st:"run",n:10,d:"10%",f};
+  S.j.unshift(j);drawJ();say(`已加入 ${t}`);
+  const iv=setInterval(()=>{
+   if(!S.j.includes(j))return clearInterval(iv);
+   if((j.n=Math.min(100,j.n+30))<100)j.d=`${j.n}%`;
+   else{j.st="done";j.d="已完成";clearInterval(iv);S.l.some(r=>r.n===f)||(S.l.unshift({n:f,p:f,z:ex==="zip",s:"1.2 MB"}),drawL());say(`完成 ${f}`);}
+   drawJ();
+  },450);return;
+ }
+ const r=await api("/api/jobs",{book_id:String(id)});
+ say(`#${r.id??""}`);await loadJ();poll();
+}
+const A={
+ th:()=>th(R.theme==="dark"?"light":"dark"),
+ cl:()=>{q.value="";sync();q.focus();},
+ ps:async()=>{q.value=await navigator.clipboard.readText();sync();say("已粘贴");},
+ hs:()=>sw.hidden=true,jb:loadJ,nc:()=>cd.close(),na:()=>endA(0),
+ lb:async()=>{await loadL(true);say("已刷新");},
+ up:async()=>{S.dm||await api("/api/updates?start=true");say("已检查");},
+ cf:()=>{const c=S.c;$("ff").value=c.novel_format==="txt"?"txt":"epub";$("fa").checked=!!c.enable_audiobook;$("fv").value=c.audiobook_format==="wav"?"wav":"mp3";$("fb").checked=!!c.bulk_files;cd.showModal();},
+ sv:async()=>{await sc(mk($("ff").value,$("fa").checked,$("fv").value,$("fb").checked));syncP();cd.close();say("已保存");}
+};
+on(D,"click",async e=>{
+ if(e.target===cd)return cd.close();
+ if(e.target===ad)return endA(0);
+ const el=e.target.closest("[data-a],[data-p],[data-dl],[data-c],[data-d]");
+ if(!el)return;
+ try{
+  const{a,p,dl:id,t,c,d}=el.dataset;
+  if(a)await A[a]?.();
+  else if(p){S.p=p;sync();await sc(pre(p));}
+  else if(id)await queue(id,t);
+  else if(d)say(`演示 ${d}`);
+  else if(c){S.dm?(S.j=S.j.filter(j=>String(j.id)!==c),drawJ()):(await api(`/api/jobs/${E(c)}/cancel`,null),await loadJ());say("已取消");}
+ }catch(er){say(er.message);}
+});
+on(q,"input",sync);
+on($("fm"),"submit",async e=>{
+ e.preventDefault();
+ const v=q.value.trim(),id=parseBookId(v);
+ if(!v)return say("请输入内容");
+ try{
+  if(id)return await queue(id,`书籍 ${id}`);
+  const f=DEMO.filter(b=>b[1].includes(v)||b[2].includes(v));
+  const xs=S.dm?(f.length?f:DEMO):(d=>(d.items||d.results||d||[]).map(b=>[b.book_id,b.title||b.book_name||b.book_id,[b.author,b.word_count,b.status].filter(Boolean).join("·")||b.book_id]))(await api(`/api/search?q=${E(v)}`));
+  sw.hidden=false;T("sh",`搜索「${v}」· ${xs.length}`);
+  ls("sl",xs,([i,t,s])=>row(esc(t),s,`<button class=a data-dl="${esc(i)}" data-t="${esc(t)}">下载</button>`),"无匹配");
+ }catch(er){say(er.message);}
+});
+on($("fx"),"submit",async e=>{e.preventDefault();try{await api("/api/login",{password:pw.value},0);endA(1);say("已解锁");}catch(er){say(er.message);}});
+on(ad,"cancel",e=>{e.preventDefault();endA(0,"ESC");});
+on(D,"keydown",e=>e.key==="Escape"&&endA(0,"ESC"));
+on(D,"visibilitychange",()=>D.visibilityState==="hidden"?clearTimeout(S.t):poll());
+(async()=>{
+ let s;try{s=localStorage.twl_theme;}catch{}
+ th(s||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));sync();
+ try{
+  const r=await api("/api/status");
+  T("st",r.version?`在线 ${r.version}`:"已连接");T("be",`前缀 ${BASE||"/"}`);
+  Object.assign(S.c,await api("/api/config"));syncP();
+  await Promise.all([loadJ(),loadL(false)]);poll();
+ }catch{
+  S.dm=1;S.l=[{n:"呐喊.epub",p:"呐喊.epub",z:0,s:"412 KB"}];
+  $("dt").classList.add("demo");T("st","演示模式");T("be","离线演示");
+  drawJ();drawL();
+ }
+})();
+})();
+</script>
+</body>
+</html>

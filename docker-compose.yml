@@ -1,0 +1,32 @@
+services:
+ tomato-webui:
+  image: ${TOMATO_IMAGE:-zhongbai233/tomato-novel-downloader-webui:latest-musl}
+  restart: unless-stopped
+  entrypoint: ["/app/tomato-novel-downloader"]
+  command: ["--server", "--data-dir", "/data"]
+  ports: ["${BIND_HOST:-127.0.0.1}:${WEB_PORT:-18423}:18423"]
+  volumes: ["./data:/data"]
+  environment:
+   TOMATO_WEB_ADDR: 0.0.0.0:18423
+   TOMATO_WEB_PASSWORD: ${TOMATO_WEB_PASSWORD:?}
+   TOMATO_WEB_COOKIE_SECURE: ${TOMATO_WEB_COOKIE_SECURE:-true}
+   TOMATO_WEB_BASE_PATH: ${TOMATO_WEB_BASE_PATH:-}
+   TOMATO_WEB_ALLOWED_HOSTS: ${TOMATO_WEB_ALLOWED_HOSTS:-}
+   TOMATO_WEB_TRUSTED_PROXIES: "${TOMATO_WEB_TRUSTED_PROXIES:-127.0.0.1,172.28.0.10}"
+  networks: {n: {ipv4_address: 172.28.0.20}}
+  security_opt: [no-new-privileges:true]
+  mem_limit: 512m
+  cpus: 1.5
+  healthcheck: {test: [CMD-SHELL,"wget -q --spider http://127.0.0.1:18423${TOMATO_WEB_BASE_PATH:-}/||exit 1"],interval: 30s,timeout: 5s,retries: 3}
+ caddy:
+  image: caddy:2-alpine
+  profiles: ["caddy"]
+  restart: unless-stopped
+  depends_on: {tomato-webui: {condition: service_healthy}}
+  ports: [80:80,443:443,443:443/udp]
+  environment:
+   DOMAIN: ${DOMAIN:?}
+  volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro,cd:/data,cc:/config]
+  networks: {n: {ipv4_address: 172.28.0.10}}
+networks: {n: {ipam: {config: [{subnet: 172.28.0.0/24}]}}}
+volumes: {cd: {},cc: {}}

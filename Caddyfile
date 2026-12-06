@@ -1,0 +1,13 @@
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy tomato-webui:18423 {
+		header_up Host {http.request.host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

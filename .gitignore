@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+data/
+*.log
+*.zip
+*.epub
+*.txt
+*.pdf
+*.mp3
+*.wav
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
